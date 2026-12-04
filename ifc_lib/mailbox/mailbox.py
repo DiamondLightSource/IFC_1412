@@ -63,7 +63,7 @@ class Message:
     def read(cls, mailbox):
         data = bytes(read_array(mailbox, cls.__message_id__, cls.__length__))
         if not any(data):
-            fail('Nothing written to mailbox {cls.__message_id__}')
+            fail(f'Nothing written to mailbox {cls.__message_id__}')
         checksum = (cls.__message_id__ + sum(data)) % 256
         if checksum != 0:
             show_data = ' '.join(f'{x:02X}' for x in data)
